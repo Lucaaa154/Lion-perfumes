@@ -153,6 +153,7 @@
                     <button class="tab active" id="sectab-newArrival" onclick="secSwitch('newArrival')">חדש באתר</button>
                     <button class="tab" id="sectab-backInStock" onclick="secSwitch('backInStock')">חזרו למלאי</button>
                     <button class="tab" id="sectab-recommended" onclick="secSwitch('recommended')">המומלצים שלנו</button>
+                    <button class="tab" id="sectab-newTag" onclick="secSwitch('newTag')">🆕 תגית חדש</button>
                 </div>
                 <div id="sec-current"><div class="text-center text-gray-500 py-8">טוען...</div></div>
                 <button class="btn-gold" onclick="secSave()" style="margin-top:12px;">שמור שינויים באתר</button>
@@ -167,7 +168,7 @@
         <div id="panel-blackfriday" style="display:none;">
             <div class="dark-card p-5 mb-4">
                 <h2 class="text-lg font-bold gold mb-1">🖤 מבצע בלאק פריידי</h2>
-                <p class="text-gray-500 text-sm mb-4">מדור שלם בראש האתר, מיד אחרי הבאנר הראשי — כל המוצרים והחבילות של המבצע מוצגים בו ברשת מלאה. המחירים מתעדכנים גם בכרטיסים, בעמוד המוצר ובעגלה. כשהמבצע כבוי או שתאריך הסיום עבר — הכל חוזר אוטומטית למחירים הרגילים.</p>
+                <p class="text-gray-500 text-sm mb-4">מדור בראש האתר, מיד אחרי הבאנר הראשי, שמציג את <b>החבילות</b> בלבד. בשמים שמקבלים הנחה כאן לא מופיעים במדור — הם מקבלים תגית "BLACK FRIDAY -X%" על הכרטיס שלהם בכל האתר (כולל "כל הבשמים"), בעמוד המוצר ובעגלה. כשהמבצע כבוי או שתאריך הסיום עבר — הכל חוזר אוטומטית למחירים הרגילים.</p>
                 <div id="bf-enabled-box" class="flex items-center gap-3 mb-3 p-3 rounded-lg" style="background:#111;border:2px solid #2a2a2a;">
                     <input type="checkbox" id="bf-enabled" onchange="bfEnabledUI()" style="width:22px;height:22px;accent-color:#D4AF37;flex-shrink:0;">
                     <label for="bf-enabled" id="bf-enabled-label" style="color:white;margin:0;cursor:pointer;font-weight:700;">המבצע פעיל באתר</label>
@@ -575,10 +576,12 @@ const SECTION_DEFS = {
     newArrival:  { constName: 'newArrivalIds',  label: 'חדש באתר' },
     backInStock: { constName: 'backInStockIds', label: 'חזרו למלאי' },
     recommended: { constName: 'recommendedIds', label: 'המומלצים שלנו' },
+    newTag:      { constName: 'newTagIds',      label: 'תגית חדש', max: 300,
+                   hint: 'כל בושם ברשימה הזו מקבל תגית "חדש" על הכרטיס שלו בכל האתר ובעמוד המוצר. להסרת התגית — הסירו אותו מהרשימה.' },
 };
 const SEC_MAX = 12;
 let secActive = 'newArrival';
-let secData = { newArrival: [], backInStock: [], recommended: [] };
+let secData = { newArrival: [], backInStock: [], recommended: [], newTag: [] };
 let secLoaded = false;
 
 function secParse(html, constName) {
@@ -628,7 +631,7 @@ function renderSectionAdmin() {
     const sel = secData[secActive];
     const cur = document.getElementById('sec-current');
     if (!sel.length) {
-        cur.innerHTML = '<div class="text-center text-gray-500 py-6">המדור ריק — הוסיפו מוצרים מלמטה 👇</div>';
+        cur.innerHTML = (SECTION_DEFS[secActive].hint ? '<div class="text-sm py-2 mb-2" style="color:#D4AF37;">' + SECTION_DEFS[secActive].hint + '</div>' : '') + '<div class="text-center text-gray-500 py-6">המדור ריק — הוסיפו מוצרים מלמטה 👇</div>';
     } else {
         cur.innerHTML = sel.map((id, i) => {
             const p = allPerfumes.find(x => x.id === id);
@@ -641,6 +644,7 @@ function renderSectionAdmin() {
                 '<button class="btn-delete" onclick="secRemove(' + id + ')">✕</button>';
             return '<div style="display:flex;align-items:center;gap:10px;">' + rank + '<div style="flex:1;min-width:0;">' + bsCard(p, controls) + '</div></div>';
         }).join('');
+        if (SECTION_DEFS[secActive].hint) cur.innerHTML = '<div class="text-sm py-2 mb-2" style="color:#D4AF37;">' + SECTION_DEFS[secActive].hint + '</div>' + cur.innerHTML;
     }
     const search = (document.getElementById('sec-search').value || '').toLowerCase();
     const avail = allPerfumes.filter(p => !sel.includes(p.id) &&
@@ -652,8 +656,9 @@ function renderSectionAdmin() {
 
 function secAdd(id) {
     const sel = secData[secActive];
-    if (sel.length >= SEC_MAX) {
-        showStatus('sec-status', '⚠️ ניתן לבחור עד ' + SEC_MAX + ' מוצרים במדור. הסירו מוצר לפני הוספה.', 'error');
+    const secMax = SECTION_DEFS[secActive].max || SEC_MAX;
+    if (sel.length >= secMax) {
+        showStatus('sec-status', '⚠️ ניתן לבחור עד ' + secMax + ' מוצרים במדור. הסירו מוצר לפני הוספה.', 'error');
         return;
     }
     document.getElementById('sec-status').style.display = 'none';
@@ -1092,7 +1097,7 @@ function renderQueueList() {
         h += queueRow('🗑️', name, 'מחיקת מותג', 'brandDelete', i, '#f87171');
     });
     if (queue.bestSellers) h += queueRow('👑', 'הנמכרים ביותר עודכנו', queue.bestSellers.length + ' מוצרים', 'bestSellers', 0, '#D4AF37');
-    if (queue.sections) h += queueRow('🗂️', 'מדורים עודכנו', 'חדש/חזרו למלאי/מומלצים', 'sections', 0, '#D4AF37');
+    if (queue.sections) h += queueRow('🗂️', 'מדורים עודכנו', 'חדש/חזרו למלאי/מומלצים/תגית חדש', 'sections', 0, '#D4AF37');
     if (queue.blackFriday) h += queueRow('🖤', 'בלאק פריידי עודכן', (queue.blackFriday.enabled ? 'פעיל' : 'כבוי') + (queue.blackFriday.allPercent ? ' · ' + queue.blackFriday.allPercent + '% על הכל' : '') + ' · ' + queue.blackFriday.items.length + ' מוצרים' + ((queue.blackFriday.bundles || []).length ? ' · ' + queue.blackFriday.bundles.length + ' חבילות' : ''), 'blackFriday', 0, '#D4AF37');
     el.innerHTML = h || '<div class="text-center text-gray-500 py-6">הרשימה ריקה</div>';
 }

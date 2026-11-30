@@ -546,3 +546,7 @@ select option { background: #fff; color: var(--ink); }
 .lx-bf-tag__bf { padding: 3px 7px 3px 9px; font-size: 10px; letter-spacing: .08em; color: #E8C877; }
 .lx-bf-tag__pct { padding: 3px 9px 3px 7px; background: linear-gradient(135deg,#E8C877,#C9A04A); color: #0d0b0a; font-size: 12px; }
 .lx-bf-label__pct { direction: ltr; unicode-bidi: isolate; display: inline-block; margin-inline-start: 6px; padding: 0 8px; border-radius: 99px; background: linear-gradient(135deg,#E8C877,#C9A04A); color: #0d0b0a; }
+
+/* "חדש" tag */
+.lx-new-tag { position: absolute; z-index: 3; top: 44px; left: 12px; font-size: 12px; font-weight: 800; color: #fff; background: #C8621F; padding: 3px 12px; border-radius: 99px; box-shadow: 0 4px 12px rgba(200,98,31,.3); letter-spacing: .03em; }
+.lx-new-tag--inline { position: static; display: inline-block; top: auto; left: auto; }
