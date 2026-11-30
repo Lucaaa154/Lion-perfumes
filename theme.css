@@ -501,6 +501,10 @@ select option { background: #fff; color: var(--ink); }
 .lx-bf__timer b { display: block; font-family: var(--f-ui); font-size: 24px; font-weight: 600; color: var(--gold-2); line-height: 1.1; }
 .lx-bf__timer span { font-size: 11px; color: rgba(255,255,255,.6); }
 .lx-bf__rail { scrollbar-color: rgba(201,160,74,.5) transparent; }
+.lx-bf__grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+@media (min-width: 640px) { .lx-bf__grid { gap: 24px; } }
+@media (min-width: 1024px) { .lx-bf__grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (min-width: 1280px) { .lx-bf__grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
 .lx-bf__grid .lx-card { min-width: 0; }
 .lx-bf-tag { direction: ltr; unicode-bidi: isolate; position: absolute; z-index: 3; top: 44px; right: 12px; font-family: var(--f-ui); font-size: 12px; font-weight: 700; color: #fff; background: #0d0b0a; border: 1px solid var(--gold); padding: 3px 9px; border-radius: 99px; }
 .lx-bf-label { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: #0d0b0a; border: 1px solid #C9A04A; padding: 4px 12px; border-radius: 99px; margin-bottom: 8px; letter-spacing: .05em; }
