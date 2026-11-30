@@ -516,3 +516,27 @@ select option { background: #fff; color: var(--ink); }
 }
 @media (max-width: 767px) { .lx-link--bf { display: none !important; } }
 .lx-bf-bundle { position: absolute; z-index: 3; top: 76px; right: 12px; font-size: 12px; font-weight: 700; color: #0d0b0a; background: var(--metal); padding: 3px 10px; border-radius: 99px; }
+
+/* ---------- Black Friday: pick-N bundle selector ---------- */
+.lx-pick { border: 1px solid rgba(201,160,74,.35); border-radius: 16px; padding: 16px; background: #fff; }
+.lx-pick__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.lx-pick__head h3 { font-weight: 700; font-size: 18px; margin: 0; color: #1a1512; }
+.lx-pick__count { direction: ltr; font-weight: 700; font-size: 14px; color: #fff; background: #0d0b0a; border-radius: 99px; padding: 4px 12px; }
+.lx-pick__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.lx-pick__item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px 10px; border: 1.5px solid #ece4d6; border-radius: 12px; background: #fdfbf7; cursor: pointer; transition: border-color .15s, transform .15s, opacity .15s; text-align: center; }
+.lx-pick__item img { width: 100%; height: 90px; object-fit: contain; }
+.lx-pick__name { font-size: 12px; font-weight: 700; color: #1a1512; line-height: 1.25; }
+.lx-pick__meta { font-size: 11px; color: #8a7f72; }
+.lx-pick__check { position: absolute; top: 6px; left: 6px; width: 22px; height: 22px; border-radius: 50%; background: #C9A04A; color: #fff; font-size: 13px; font-weight: 700; display: none; align-items: center; justify-content: center; }
+.lx-pick__item.is-on { border-color: #C9A04A; box-shadow: 0 0 0 2px rgba(201,160,74,.35); }
+.lx-pick__item.is-on .lx-pick__check { display: flex; }
+.lx-pick__item:disabled { opacity: .4; cursor: not-allowed; }
+.lx-pick__item:not(:disabled):hover { transform: translateY(-2px); }
+.lx-pick-wait { opacity: .6; }
+.lx-pick--shake { animation: lxShake .4s; }
+@keyframes lxShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* product page: keep long thumbnail strips (bundles with many photos) from stretching the layout on mobile */
+#product-content > * { min-width: 0; }
+.lx-bf__all { display: inline-block; margin-top: 14px; font-size: 18px; font-weight: 700; color: #0d0b0a; background: var(--metal); padding: 8px 18px; border-radius: 12px; }
+.lx-bf__all b { direction: ltr; unicode-bidi: isolate; font-size: 26px; margin-inline-end: 6px; }

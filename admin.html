@@ -178,6 +178,11 @@
                     <label>תאריך ושעת סיום <span style="color:#666;font-weight:400;">(ריק = בלי ספירה לאחור, עד שמכבים ידנית)</span></label>
                     <input type="datetime-local" id="bf-end" style="direction:ltr;">
                 </div>
+                <div class="mb-3 p-3 rounded-lg" style="background:#111;border:1px solid #D4AF37;">
+                    <label>💯 הנחה באחוזים על <u>כל</u> הבשמים באתר</label>
+                    <div style="display:flex;align-items:center;gap:8px;direction:ltr;"><input type="number" id="bf-allpct" min="1" max="90" placeholder="ריק = בלי" style="flex:1;direction:rtl;"><span style="color:#D4AF37;font-weight:700;">%</span></div>
+                    <p class="text-gray-500 text-xs mt-1">כל בושם באתר יקבל את ההנחה הזו (מחיר מבצע שהוגדר לבושם ספציפי למטה גובר). ההנחה תופיע בראש המדור ועל כל כרטיס בושם.</p>
+                </div>
                 <div class="mb-4 p-3 rounded-lg" style="background:#111;border:1px solid #2a2a2a;">
                     <label>הנחה מהירה לכל המוצרים במבצע <span style="color:#666;font-weight:400;">(אפשר גם לתת הנחה שונה לכל בושם — בשדה % ליד כל מוצר)</span></label>
                     <div style="display:flex;gap:8px;">
@@ -200,6 +205,11 @@
                             <div id="bundle-includes" class="flex flex-wrap gap-2 mb-2"></div>
                             <input type="text" id="bundle-inc-search" placeholder="חפש בושם להוספה לחבילה..." oninput="renderBundleIncSearch()">
                             <div id="bundle-inc-results" class="mt-2"></div>
+                        </div>
+                        <div class="mb-3 p-3 rounded-lg" style="background:#0d0d0d;border:1px solid #2a2a2a;">
+                            <label>כמה בשמים הלקוח בוחר מהרשימה?</label>
+                            <input type="number" id="bundle-pick" min="1" placeholder="ריק = החבילה כוללת את כל הבשמים ברשימה" oninput="renderBundleForm()">
+                            <p class="text-gray-500 text-xs mt-1">למשל: בוחרים 15 בשמים למעלה ושמים כאן 3 → הלקוח בוחר 3 מתוך ה-15 בעמוד המוצר.</p>
                         </div>
                         <div class="grid grid-cols-2 gap-3 mb-3">
                             <div><label>מחיר החבילה (₪) *</label><input type="number" id="bundle-price" placeholder="299"></div>
@@ -727,6 +737,7 @@ async function loadBlackFriday() {
         document.getElementById('bf-title-in').value = cfg.title || '';
         document.getElementById('bf-subtitle-in').value = cfg.subtitle || '';
         document.getElementById('bf-end').value = cfg.endDate || '';
+        document.getElementById('bf-allpct').value = cfg.allPercent || '';
         bfItems = (cfg.items || []).filter(it => allPerfumes.some(p => p.id === it.id));
         bfBundleList = Array.isArray(cfg.bundles) ? cfg.bundles : [];
         bfLoaded = true;
@@ -855,15 +866,22 @@ function renderBundlesAdmin() {
         '<div class="perfume-card">' +
             '<img src="' + bfImgSrc((b.images || [])[0] || '') + '" onerror="this.style.display=\'none\'">' +
             '<div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🎁 ' + escHtml(b.name) + '</div>' +
-            '<div style="color:#D4AF37;font-size:12px;">₪' + b.price + (b.oldPrice > b.price ? ' <s style="color:#888;">₪' + b.oldPrice + '</s>' : '') + ' · ' + (b.includes || []).length + ' בשמים</div></div>' +
+            '<div style="color:#D4AF37;font-size:12px;">₪' + b.price + (b.oldPrice > b.price ? ' <s style="color:#888;">₪' + b.oldPrice + '</s>' : '') + ' · ' + (b.pick ? 'בחירה ' + b.pick + ' מתוך ' + (b.includes || []).length : (b.includes || []).length + ' בשמים') + '</div></div>' +
             '<button class="btn-edit" onclick="bundleEdit(' + b.id + ')">✏️</button>' +
             '<button class="btn-delete" onclick="bundleDelete(' + b.id + ')">✕</button>' +
         '</div>').join('');
     renderBundleForm();
 }
 
+function bundlePickVal() {
+    const n = parseInt(document.getElementById('bundle-pick').value) || 0;
+    return n > 0 && n < bundleIncludes.length ? n : 0;
+}
 function bundleSuggestedOld() {
-    return bundleIncludes.reduce((s, id) => { const p = allPerfumes.find(x => x.id === id); return s + (p ? p.price : 0); }, 0);
+    const prices = bundleIncludes.map(id => { const p = allPerfumes.find(x => x.id === id); return p ? p.price : 0; });
+    const total = prices.reduce((s, v) => s + v, 0);
+    const pick = bundlePickVal();
+    return pick ? '' : total;   // choose-N bundle: no honest single 'before' price → owner fills it only if he wants
 }
 
 function renderBundleForm() {
@@ -873,7 +891,8 @@ function renderBundleForm() {
             escHtml(p ? p.name : '#' + id) + ' <button onclick="bundleRemoveInclude(' + id + ')" style="background:none;border:none;color:#f87171;cursor:pointer;">✕</button></span>';
     }).join('') || '<span style="color:#666;font-size:12px;">עוד לא נבחרו בשמים</span>';
     if (bundleOldAuto) document.getElementById('bundle-oldprice').value = bundleIncludes.length ? bundleSuggestedOld() : '';
-    document.getElementById('bundle-size').placeholder = bundleIncludes.length ? 'אוטומטי: ' + bundleIncludes.length + ' בשמים' : 'למשל 3 × 100ml';
+    const pk = bundlePickVal();
+    document.getElementById('bundle-size').placeholder = bundleIncludes.length ? 'אוטומטי: ' + (pk ? 'בחירה ' + pk + ' מתוך ' + bundleIncludes.length : bundleIncludes.length + ' בשמים') : 'למשל 3 × 100ml';
     document.getElementById('bundle-img-previews').innerHTML = bundleImages.map((path, i) =>
         '<div style="position:relative;"><img src="' + bfImgSrc(path) + '" style="width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid #D4AF37;">' +
         '<button onclick="bundleImages.splice(' + i + ',1);renderBundleForm()" style="position:absolute;top:-6px;left:-6px;background:#2a0f0f;color:#f87171;border:1px solid #6a2a2a;border-radius:50%;width:20px;height:20px;font-size:11px;cursor:pointer;">✕</button></div>').join('');
@@ -914,7 +933,7 @@ async function bundleUpload(event) {
 
 function bundleReset() {
     bundleEditId = null; bundleIncludes = []; bundleImages = []; bundleOldAuto = true;
-    ['bundle-name', 'bundle-price', 'bundle-oldprice', 'bundle-size', 'bundle-desc', 'bundle-inc-search'].forEach(id => document.getElementById(id).value = '');
+    ['bundle-name', 'bundle-price', 'bundle-oldprice', 'bundle-size', 'bundle-desc', 'bundle-inc-search', 'bundle-pick'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('bundle-form-title').textContent = '➕ חבילה חדשה';
     document.getElementById('bundle-submit').textContent = '➕ הוסף חבילה';
     document.getElementById('bundle-cancel').style.display = 'none';
@@ -932,6 +951,7 @@ function bundleEdit(id) {
     bundleOldAuto = false;
     document.getElementById('bundle-name').value = b.name || '';
     document.getElementById('bundle-price').value = b.price || '';
+    document.getElementById('bundle-pick').value = b.pick || '';
     document.getElementById('bundle-oldprice').value = b.oldPrice || '';
     document.getElementById('bundle-size').value = b.autoSize ? '' : (b.size || '');
     document.getElementById('bundle-desc').value = b.autoDesc ? '' : (b.description || '');
@@ -956,19 +976,23 @@ function bundleSubmit() {
     if (!(price > 0)) { showStatus('bf-status', '⚠️ חסר מחיר לחבילה', 'error'); return; }
     if (oldPrice && oldPrice <= price) { showStatus('bf-status', '⚠️ "מחיר לפני הנחה" חייב להיות גבוה ממחיר החבילה (או השאירו ריק)', 'error'); return; }
     const inc = bundleIncludes.map(id => allPerfumes.find(x => x.id === id)).filter(Boolean);
+    const pickIn = parseInt(document.getElementById('bundle-pick').value) || 0;
+    if (pickIn && pickIn >= inc.length) { showStatus('bf-status', '⚠️ מספר הבשמים לבחירה חייב להיות קטן ממספר הבשמים ברשימה (' + inc.length + ').', 'error'); return; }
+    const pick = pickIn > 0 ? pickIn : 0;
     let images = [...bundleImages];
     if (!images.length) images = inc.map(p => p.images[0]).filter(Boolean);
     if (!images.length) { showStatus('bf-status', '⚠️ העלו תמונה או בחרו בשמים לחבילה', 'error'); return; }
     const sizeIn = document.getElementById('bundle-size').value.trim();
     const descIn = document.getElementById('bundle-desc').value.trim();
     const autoDesc = !descIn && inc.length > 0;
-    const description = descIn || (inc.length ? 'החבילה כוללת:\n' + inc.map(p => '• ' + p.name + (p.brand ? ' (' + p.brand + ')' : '') + (p.size ? ' — ' + p.size : '')).join('\n') : '');
+    const description = descIn || (inc.length ? (pick ? 'בחרו ' + pick + ' בשמים מתוך:\n' : 'החבילה כוללת:\n') + inc.map(p => '• ' + p.name + (p.brand ? ' (' + p.brand + ')' : '') + (p.size ? ' — ' + p.size : '')).join('\n') : '');
     const b = {
         id: bundleEditId || Math.max(90000, ...bfBundleList.map(x => x.id)) + 1,
         name, price, oldPrice: oldPrice || 0,
-        size: sizeIn || (inc.length ? inc.length + ' בשמים' : ''), autoSize: !sizeIn,
+        size: sizeIn || (inc.length ? (pick ? 'בחירה ' + pick + ' מתוך ' + inc.length : inc.length + ' בשמים') : ''), autoSize: !sizeIn,
         images, description, autoDesc,
-        includes: inc.map(p => p.id)
+        includes: inc.map(p => p.id),
+        pick
     };
     const i = bfBundleList.findIndex(x => x.id === b.id);
     if (i > -1) bfBundleList[i] = b; else bfBundleList.push(b);
@@ -984,7 +1008,9 @@ function bfSave() {
     if (!document.getElementById('bf-enabled').checked && (bfItems.length || bfBundleList.length) &&
         confirm('המבצע מסומן ככבוי ולכן לא יופיע באתר. להפעיל אותו עכשיו?')) bfTurnOn();
     const enabled = document.getElementById('bf-enabled').checked;
-    if (enabled && !bfItems.length && !bfBundleList.length) { showStatus('bf-status', '⚠️ הוסיפו לפחות מוצר או חבילה אחת למבצע.', 'error'); return; }
+    const allPercent = parseInt(document.getElementById('bf-allpct').value) || 0;
+    if (allPercent && !(allPercent > 0 && allPercent < 91)) { showStatus('bf-status', '⚠️ אחוז ההנחה על כל האתר חייב להיות בין 1 ל-90', 'error'); return; }
+    if (enabled && !bfItems.length && !bfBundleList.length && !allPercent) { showStatus('bf-status', '⚠️ הוסיפו לפחות מוצר או חבילה אחת למבצע.', 'error'); return; }
     if (bundleEditId || document.getElementById('bundle-name').value.trim()) { showStatus('bf-status', '⚠️ יש חבילה בטופס שעוד לא נוספה — לחצו "הוסף חבילה" / "עדכן חבילה" או "ביטול עריכה" קודם.', 'error'); return; }
     const endDate = document.getElementById('bf-end').value || '';
     if (enabled && endDate && new Date(endDate).getTime() <= Date.now()) { showStatus('bf-status', '⚠️ תאריך הסיום כבר עבר.', 'error'); return; }
@@ -993,6 +1019,7 @@ function bfSave() {
         title: document.getElementById('bf-title-in').value.trim() || 'BLACK FRIDAY',
         subtitle: document.getElementById('bf-subtitle-in').value.trim(),
         endDate,
+        allPercent,
         items: bfItems.map(it => ({ id: it.id, price: it.price })),
         bundles: bfBundleList
     };
@@ -1073,7 +1100,7 @@ function renderQueueList() {
     });
     if (queue.bestSellers) h += queueRow('👑', 'הנמכרים ביותר עודכנו', queue.bestSellers.length + ' מוצרים', 'bestSellers', 0, '#D4AF37');
     if (queue.sections) h += queueRow('🗂️', 'מדורים עודכנו', 'חדש/חזרו למלאי/מומלצים', 'sections', 0, '#D4AF37');
-    if (queue.blackFriday) h += queueRow('🖤', 'בלאק פריידי עודכן', (queue.blackFriday.enabled ? 'פעיל' : 'כבוי') + ' · ' + queue.blackFriday.items.length + ' מוצרים' + ((queue.blackFriday.bundles || []).length ? ' · ' + queue.blackFriday.bundles.length + ' חבילות' : ''), 'blackFriday', 0, '#D4AF37');
+    if (queue.blackFriday) h += queueRow('🖤', 'בלאק פריידי עודכן', (queue.blackFriday.enabled ? 'פעיל' : 'כבוי') + (queue.blackFriday.allPercent ? ' · ' + queue.blackFriday.allPercent + '% על הכל' : '') + ' · ' + queue.blackFriday.items.length + ' מוצרים' + ((queue.blackFriday.bundles || []).length ? ' · ' + queue.blackFriday.bundles.length + ' חבילות' : ''), 'blackFriday', 0, '#D4AF37');
     el.innerHTML = h || '<div class="text-center text-gray-500 py-6">הרשימה ריקה</div>';
 }
 
