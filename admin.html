@@ -71,10 +71,13 @@
                     <div><label>שם הבושם *</label><input type="text" id="add-name" placeholder="Jean Lowe Verde Aura"></div>
                     <div><label>מותג *</label><select id="add-brand"><option value="">בחר מותג...</option></select></div>
                 </div>
-                <div class="grid grid-cols-3 gap-3 mb-3">
-                    <div><label>מחיר (₪) *</label><input type="number" id="add-price" placeholder="139"></div>
-                    <div><label>מחיר מבצע (₪)</label><input type="number" id="add-saleprice" placeholder="ריק = ללא מבצע"></div>
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <div><label>מחיר (₪) *</label><input type="number" id="add-price" placeholder="139" oninput="salePctSync('add','pct')"></div>
                     <div><label>גודל</label><input type="text" id="add-size" value="100ml"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <div><label>הנחה לבושם הזה (%)</label><input type="number" id="add-salepct" min="1" max="90" placeholder="למשל 15" oninput="salePctSync('add','pct')"></div>
+                    <div><label>מחיר מבצע (₪)</label><input type="number" id="add-saleprice" placeholder="ריק = ללא מבצע" oninput="salePctSync('add','price')"></div>
                 </div>
                 <div class="grid grid-cols-2 gap-3 mb-3">
                     <div><label>עונה</label><select id="add-season"><option value="summer">קיץ</option><option value="winter">חורף</option><option value="joker" selected>ג'וקר</option></select></div>
@@ -164,10 +167,10 @@
         <div id="panel-blackfriday" style="display:none;">
             <div class="dark-card p-5 mb-4">
                 <h2 class="text-lg font-bold gold mb-1">🖤 מבצע בלאק פריידי</h2>
-                <p class="text-gray-500 text-sm mb-4">המדור יופיע בראש האתר מיד אחרי הבאנר הראשי. המחירים מתעדכנים גם בכרטיסים, בעמוד המוצר ובעגלה. כשהמבצע כבוי או שתאריך הסיום עבר — הכל חוזר אוטומטית למחירים הרגילים.</p>
-                <div class="flex items-center gap-3 mb-3 p-3 rounded-lg" style="background:#111;border:1px solid #2a2a2a;">
-                    <input type="checkbox" id="bf-enabled" style="width:18px;height:18px;accent-color:#D4AF37;flex-shrink:0;">
-                    <label for="bf-enabled" style="color:white;margin:0;cursor:pointer;">המבצע פעיל באתר</label>
+                <p class="text-gray-500 text-sm mb-4">מדור שלם בראש האתר, מיד אחרי הבאנר הראשי — כל המוצרים והחבילות של המבצע מוצגים בו ברשת מלאה. המחירים מתעדכנים גם בכרטיסים, בעמוד המוצר ובעגלה. כשהמבצע כבוי או שתאריך הסיום עבר — הכל חוזר אוטומטית למחירים הרגילים.</p>
+                <div id="bf-enabled-box" class="flex items-center gap-3 mb-3 p-3 rounded-lg" style="background:#111;border:2px solid #2a2a2a;">
+                    <input type="checkbox" id="bf-enabled" onchange="bfEnabledUI()" style="width:22px;height:22px;accent-color:#D4AF37;flex-shrink:0;">
+                    <label for="bf-enabled" id="bf-enabled-label" style="color:white;margin:0;cursor:pointer;font-weight:700;">המבצע פעיל באתר</label>
                 </div>
                 <div class="mb-3"><label>כותרת</label><input type="text" id="bf-title-in" placeholder="BLACK FRIDAY"></div>
                 <div class="mb-3"><label>תת-כותרת</label><input type="text" id="bf-subtitle-in" placeholder="הנחות ענק לזמן מוגבל"></div>
@@ -176,7 +179,7 @@
                     <input type="datetime-local" id="bf-end" style="direction:ltr;">
                 </div>
                 <div class="mb-4 p-3 rounded-lg" style="background:#111;border:1px solid #2a2a2a;">
-                    <label>הנחה מהירה לכל המוצרים במבצע</label>
+                    <label>הנחה מהירה לכל המוצרים במבצע <span style="color:#666;font-weight:400;">(אפשר גם לתת הנחה שונה לכל בושם — בשדה % ליד כל מוצר)</span></label>
                     <div style="display:flex;gap:8px;">
                         <input type="number" id="bf-percent" placeholder="למשל 20" min="1" max="90" style="flex:1;">
                         <button class="btn-edit" style="white-space:nowrap;padding:0 14px;" onclick="bfApplyPercent()">החל % על כולם</button>
@@ -234,9 +237,10 @@
                 <div><label>שם</label><input type="text" id="edit-name"></div>
                 <div><label>מותג</label><select id="edit-brand"><option value="">בחר מותג...</option></select></div>
             </div>
-            <div class="grid grid-cols-2 gap-3 mb-3">
-                <div><label>מחיר</label><input type="number" id="edit-price"></div>
-                <div><label>מחיר מבצע (₪)</label><input type="number" id="edit-saleprice" placeholder="ריק = ללא מבצע"></div>
+            <div class="grid grid-cols-3 gap-3 mb-3">
+                <div><label>מחיר</label><input type="number" id="edit-price" oninput="salePctSync('edit','pct')"></div>
+                <div><label>הנחה (%)</label><input type="number" id="edit-salepct" min="1" max="90" placeholder="%" oninput="salePctSync('edit','pct')"></div>
+                <div><label>מחיר מבצע (₪)</label><input type="number" id="edit-saleprice" placeholder="ריק = ללא מבצע" oninput="salePctSync('edit','price')"></div>
             </div>
             <div class="grid grid-cols-2 gap-3 mb-3">
                 <div><label>גודל</label><input type="text" id="edit-size"></div>
@@ -673,9 +677,24 @@ function secSave() {
     showStatus('sec-status', '🕐 השינוי נשמר לרשימת ההמתנה. לחצו \'🚀 פרסם הכל\' למטה כדי להעלות הכל יחד.', 'success');
 }
 
+// ===== Per-perfume discount: % <-> sale price =====
+function salePctSync(form, from) {
+    const price = parseInt(document.getElementById(form + '-price').value) || 0;
+    const pctEl = document.getElementById(form + '-salepct');
+    const saleEl = document.getElementById(form + '-saleprice');
+    if (from === 'pct') {
+        const pct = parseInt(pctEl.value);
+        if (pct > 0 && pct < 100 && price > 0) saleEl.value = Math.round(price * (1 - pct / 100));
+        else if (!pctEl.value && document.activeElement === pctEl) saleEl.value = '';
+    } else {
+        const sale = parseInt(saleEl.value) || 0;
+        pctEl.value = sale > 0 && price > 0 && sale < price ? Math.round((1 - sale / price) * 100) : '';
+    }
+}
+
 // ===== Black Friday =====
 const BF_RE = /const blackFriday = .*;$/m;
-const BF_MAX = 24;
+const BF_MAX = 80;
 let bfItems = [];   // [{ id, price }]
 let bfLoaded = false;
 
@@ -704,6 +723,7 @@ async function loadBlackFriday() {
             return;
         }
         document.getElementById('bf-enabled').checked = !!cfg.enabled;
+        bfEnabledUI();
         document.getElementById('bf-title-in').value = cfg.title || '';
         document.getElementById('bf-subtitle-in').value = cfg.subtitle || '';
         document.getElementById('bf-end').value = cfg.endDate || '';
@@ -732,7 +752,8 @@ function renderBlackFridayAdmin() {
             const warn = !(it.price > 0 && it.price < p.price);
             const controls =
                 '<div style="display:flex;flex-direction:column;gap:4px;width:92px;flex-shrink:0;">' +
-                    '<input type="number" value="' + (it.price || '') + '" oninput="bfSetPrice(' + p.id + ', this.value)" style="padding:6px 8px;font-size:13px;' + (warn ? 'border-color:#f87171 !important;' : '') + '" placeholder="₪">' +
+                    '<input type="number" id="bf-price-' + p.id + '" value="' + (it.price || '') + '" oninput="bfSetPrice(' + p.id + ', this.value)" style="padding:6px 8px;font-size:13px;' + (warn ? 'border-color:#f87171 !important;' : '') + '" placeholder="₪">' +
+                    '<div style="display:flex;align-items:center;gap:3px;direction:ltr;"><input type="number" id="bf-pctin-' + p.id + '" value="' + (pct || '') + '" min="1" max="90" oninput="bfSetPct(' + p.id + ', this.value)" style="padding:4px 6px;font-size:12px;" placeholder="%"><span style="color:#888;font-size:12px;">%</span></div>' +
                     '<span id="bf-pct-' + p.id + '" style="direction:ltr;font-size:11px;text-align:center;color:' + (warn ? '#f87171' : '#4ade80') + ';">' + (warn ? 'מחיר לא תקין' : '-' + pct + '%') + '</span>' +
                 '</div>' +
                 '<div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0;">' +
@@ -759,6 +780,31 @@ function bfSetPrice(id, val) {
     const ok = it.price > 0 && it.price < p.price;
     const el = document.getElementById('bf-pct-' + id);
     if (el) { el.textContent = ok ? '-' + Math.round((1 - it.price / p.price) * 100) + '%' : 'מחיר לא תקין'; el.style.color = ok ? '#4ade80' : '#f87171'; }
+    const pin = document.getElementById('bf-pctin-' + id);
+    if (pin) pin.value = ok ? Math.round((1 - it.price / p.price) * 100) : '';
+}
+
+function bfSetPct(id, val) {
+    const it = bfItems.find(x => x.id === id);
+    const p = allPerfumes.find(x => x.id === id);
+    const pct = parseInt(val);
+    if (!it || !p || !(pct > 0 && pct < 100)) return;
+    it.price = Math.round(p.price * (1 - pct / 100));
+    const inp = document.getElementById('bf-price-' + id);
+    if (inp) { inp.value = it.price; inp.style.borderColor = ''; }
+    const el = document.getElementById('bf-pct-' + id);
+    if (el) { el.textContent = '-' + pct + '%'; el.style.color = '#4ade80'; }
+}
+
+function bfEnabledUI() {
+    const on = document.getElementById('bf-enabled').checked;
+    document.getElementById('bf-enabled-box').style.borderColor = on ? '#4ade80' : '#f87171';
+    document.getElementById('bf-enabled-label').textContent = on ? '✅ המבצע פעיל באתר' : '⛔ המבצע כבוי — לא יופיע באתר (סמנו כדי להפעיל)';
+}
+
+function bfTurnOn() {
+    const cb = document.getElementById('bf-enabled');
+    if (!cb.checked) { cb.checked = true; bfEnabledUI(); }
 }
 
 function bfAdd(id) {
@@ -768,6 +814,7 @@ function bfAdd(id) {
     const pct = parseInt(document.getElementById('bf-percent').value);
     const price = pct > 0 && pct < 100 ? Math.round(p.price * (1 - pct / 100)) : bfDefaultPrice(p);
     bfItems.push({ id, price });
+    bfTurnOn();
     document.getElementById('bf-status').style.display = 'none';
     renderBlackFridayAdmin();
 }
@@ -925,6 +972,7 @@ function bundleSubmit() {
     };
     const i = bfBundleList.findIndex(x => x.id === b.id);
     if (i > -1) bfBundleList[i] = b; else bfBundleList.push(b);
+    bfTurnOn();
     bundleReset();
     renderBundlesAdmin();
     showStatus('bf-status', '✅ החבילה ' + (i > -1 ? 'עודכנה' : 'נוספה') + '. לחצו "שמור שינויים באתר" ואז "🚀 פרסם הכל".', 'success');
@@ -933,6 +981,8 @@ function bundleSubmit() {
 function bfSave() {
     const bad = bfItems.filter(it => { const p = allPerfumes.find(x => x.id === it.id); return !p || !(it.price > 0 && it.price < p.price); });
     if (bad.length) { showStatus('bf-status', '⚠️ יש מוצרים עם מחיר מבצע לא תקין (חייב להיות נמוך מהמחיר הרגיל). תקנו אותם לפני שמירה.', 'error'); return; }
+    if (!document.getElementById('bf-enabled').checked && (bfItems.length || bfBundleList.length) &&
+        confirm('המבצע מסומן ככבוי ולכן לא יופיע באתר. להפעיל אותו עכשיו?')) bfTurnOn();
     const enabled = document.getElementById('bf-enabled').checked;
     if (enabled && !bfItems.length && !bfBundleList.length) { showStatus('bf-status', '⚠️ הוסיפו לפחות מוצר או חבילה אחת למבצע.', 'error'); return; }
     if (bundleEditId || document.getElementById('bundle-name').value.trim()) { showStatus('bf-status', '⚠️ יש חבילה בטופס שעוד לא נוספה — לחצו "הוסף חבילה" / "עדכן חבילה" או "ביטול עריכה" קודם.', 'error'); return; }
@@ -1413,6 +1463,7 @@ function openEdit(id) {
     document.getElementById('edit-brand').value = p.brand || '';
     document.getElementById('edit-price').value = p.price || '';
     document.getElementById('edit-saleprice').value = p.salePrice || '';
+    salePctSync('edit', 'price');
     document.getElementById('edit-size').value = p.size || '100ml';
     document.getElementById('edit-id').value = p.id || '';
     document.getElementById('edit-season').value = p.season || 'joker';
@@ -1600,6 +1651,7 @@ async function addPerfume() {
     document.getElementById('add-name').value = '';
     document.getElementById('add-price').value = '';
     document.getElementById('add-saleprice').value = '';
+    document.getElementById('add-salepct').value = '';
     document.getElementById('add-desc').value = '';
     document.getElementById('add-soldout').checked = false;
     document.getElementById('add-img-previews').innerHTML = '';
