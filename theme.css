@@ -540,3 +540,9 @@ select option { background: #fff; color: var(--ink); }
 #product-content > * { min-width: 0; }
 .lx-bf__all { display: inline-block; margin-top: 14px; font-size: 18px; font-weight: 700; color: #0d0b0a; background: var(--metal); padding: 8px 18px; border-radius: 12px; }
 .lx-bf__all b { direction: ltr; unicode-bidi: isolate; font-size: 26px; margin-inline-end: 6px; }
+
+/* Black Friday badge: "BLACK FRIDAY -25%" */
+.lx-bf-tag { display: inline-flex; align-items: center; gap: 0; padding: 0 !important; overflow: hidden; }
+.lx-bf-tag__bf { padding: 3px 7px 3px 9px; font-size: 10px; letter-spacing: .08em; color: #E8C877; }
+.lx-bf-tag__pct { padding: 3px 9px 3px 7px; background: linear-gradient(135deg,#E8C877,#C9A04A); color: #0d0b0a; font-size: 12px; }
+.lx-bf-label__pct { direction: ltr; unicode-bidi: isolate; display: inline-block; margin-inline-start: 6px; padding: 0 8px; border-radius: 99px; background: linear-gradient(135deg,#E8C877,#C9A04A); color: #0d0b0a; }

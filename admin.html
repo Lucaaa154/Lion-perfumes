@@ -178,11 +178,6 @@
                     <label>תאריך ושעת סיום <span style="color:#666;font-weight:400;">(ריק = בלי ספירה לאחור, עד שמכבים ידנית)</span></label>
                     <input type="datetime-local" id="bf-end" style="direction:ltr;">
                 </div>
-                <div class="mb-3 p-3 rounded-lg" style="background:#111;border:1px solid #D4AF37;">
-                    <label>💯 הנחה באחוזים על <u>כל</u> הבשמים באתר</label>
-                    <div style="display:flex;align-items:center;gap:8px;direction:ltr;"><input type="number" id="bf-allpct" min="1" max="90" placeholder="ריק = בלי" style="flex:1;direction:rtl;"><span style="color:#D4AF37;font-weight:700;">%</span></div>
-                    <p class="text-gray-500 text-xs mt-1">כל בושם באתר יקבל את ההנחה הזו (מחיר מבצע שהוגדר לבושם ספציפי למטה גובר). ההנחה תופיע בראש המדור ועל כל כרטיס בושם.</p>
-                </div>
                 <div class="mb-4 p-3 rounded-lg" style="background:#111;border:1px solid #2a2a2a;">
                     <label>הנחה מהירה לכל המוצרים במבצע <span style="color:#666;font-weight:400;">(אפשר גם לתת הנחה שונה לכל בושם — בשדה % ליד כל מוצר)</span></label>
                     <div style="display:flex;gap:8px;">
@@ -704,7 +699,7 @@ function salePctSync(form, from) {
 
 // ===== Black Friday =====
 const BF_RE = /const blackFriday = .*;$/m;
-const BF_MAX = 80;
+const BF_MAX = 300;
 let bfItems = [];   // [{ id, price }]
 let bfLoaded = false;
 
@@ -737,7 +732,6 @@ async function loadBlackFriday() {
         document.getElementById('bf-title-in').value = cfg.title || '';
         document.getElementById('bf-subtitle-in').value = cfg.subtitle || '';
         document.getElementById('bf-end').value = cfg.endDate || '';
-        document.getElementById('bf-allpct').value = cfg.allPercent || '';
         bfItems = (cfg.items || []).filter(it => allPerfumes.some(p => p.id === it.id));
         bfBundleList = Array.isArray(cfg.bundles) ? cfg.bundles : [];
         bfLoaded = true;
@@ -1008,8 +1002,7 @@ function bfSave() {
     if (!document.getElementById('bf-enabled').checked && (bfItems.length || bfBundleList.length) &&
         confirm('המבצע מסומן ככבוי ולכן לא יופיע באתר. להפעיל אותו עכשיו?')) bfTurnOn();
     const enabled = document.getElementById('bf-enabled').checked;
-    const allPercent = parseInt(document.getElementById('bf-allpct').value) || 0;
-    if (allPercent && !(allPercent > 0 && allPercent < 91)) { showStatus('bf-status', '⚠️ אחוז ההנחה על כל האתר חייב להיות בין 1 ל-90', 'error'); return; }
+    const allPercent = 0;
     if (enabled && !bfItems.length && !bfBundleList.length && !allPercent) { showStatus('bf-status', '⚠️ הוסיפו לפחות מוצר או חבילה אחת למבצע.', 'error'); return; }
     if (bundleEditId || document.getElementById('bundle-name').value.trim()) { showStatus('bf-status', '⚠️ יש חבילה בטופס שעוד לא נוספה — לחצו "הוסף חבילה" / "עדכן חבילה" או "ביטול עריכה" קודם.', 'error'); return; }
     const endDate = document.getElementById('bf-end').value || '';

@@ -508,7 +508,7 @@
                         (p.size ? '<span class="lx-chip">' + p.size + '</span>' : '') +
                     '</div>' +
                     (o.rank ? '<span class="lx-rank">N°' + o.rank + '</span>' : '') +
-                    (p.bf ? '<span class="lx-bf-tag">-' + Math.round((1 - p.salePrice / p.price) * 100) + '%</span>' : '') +
+                    (p.bf ? '<span class="lx-bf-tag"><span class="lx-bf-tag__bf">BLACK FRIDAY</span><span class="lx-bf-tag__pct">-' + Math.round((1 - p.salePrice / p.price) * 100) + '%</span></span>' : '') +
                     (p.bundle ? '<span class="lx-bf-bundle">🎁 חבילה</span>' : '') +
                     (p.soldOut ? '<span class="lx-soldout">אזל מהמלאי</span>'
                                : '<button type="button" class="lx-quick" aria-label="הוסף לעגלה" onclick="event.preventDefault();event.stopPropagation();addToCart(' + p.id + ')"><i data-lucide="plus"></i></button>') +

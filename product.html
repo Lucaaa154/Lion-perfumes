@@ -2791,7 +2791,7 @@
                         </div>
                         <h1 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4"><bdi dir="auto">${currentProduct.name}</bdi></h1>
                         <div class="flex items-center gap-4 mb-6">
-                            ${currentProduct.bf ? `<div class="lx-bf-label">🔥 ${blackFriday.title || 'BLACK FRIDAY'}</div>` : ''}${currentProduct.salePrice ? `<span class="text-3xl font-bold text-gold-400">₪${currentProduct.salePrice}</span><span class="text-xl text-red-500 line-through mr-3">₪${currentProduct.price}</span>` : `<span class="text-3xl font-bold text-gold-400">₪${currentProduct.price}</span>`}
+                            ${currentProduct.bf ? `<div class="lx-bf-label">🔥 ${blackFriday.title || 'BLACK FRIDAY'} <span class="lx-bf-label__pct">-${Math.round((1 - currentProduct.salePrice / currentProduct.price) * 100)}%</span></div>` : ''}${currentProduct.salePrice ? `<span class="text-3xl font-bold text-gold-400">₪${currentProduct.salePrice}</span><span class="text-xl text-red-500 line-through mr-3">₪${currentProduct.price}</span>` : `<span class="text-3xl font-bold text-gold-400">₪${currentProduct.price}</span>`}
                             <span class="bg-gold-400/20 text-gold-400 px-3 py-1 rounded-full text-sm border border-gold-400/30">${currentProduct.size}</span>
                         </div>
                     </div>
