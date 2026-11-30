@@ -517,7 +517,7 @@
                 '</div>' +
                 '<div class="lx-card__body">' +
                     '<span class="lx-card__brand">' + (p.brand || '') + '</span>' +
-                    '<h4 class="lx-card__name">' + p.name + '</h4>' +
+                    '<h4 class="lx-card__name"><bdi dir="auto">' + p.name + '</bdi></h4>' +
                     '<div class="lx-card__foot">' + price + '<span class="lx-card__go">לפרטים<i data-lucide="arrow-left"></i></span></div>' +
                 '</div>' +
             '</a>';
@@ -3774,7 +3774,7 @@
                     <div class="flex gap-3 bg-dark-900 p-3 rounded-lg border border-gold-400/10">
                         <img src="${item.images[0]}" class="w-16 h-16 object-cover rounded" onerror="this.src='https://static.photos/luxury/640x360/999'">
                         <div class="flex-1">
-                            <h4 class="font-bold text-sm text-white mb-1">${item.name}</h4>
+                            <h4 class="font-bold text-sm text-white mb-1"><bdi dir="auto">${item.name}</bdi></h4>
                             <div class="text-gold-400 text-sm mb-2">${item.salePrice ? '₪' + item.salePrice + ' <span class="text-red-500 line-through text-xs">₪' + item.price + '</span>' : '₪' + item.price}</div>
                             <div class="flex items-center gap-2">
                                 <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-full bg-dark-700 hover:bg-dark-600 flex items-center justify-center text-xs transition-colors">-</button>
