@@ -2928,6 +2928,8 @@
                     
                 </div>
             `;
+            // pick-N bundle: put the perfume picker on its own full-width row under the photo + details
+            (() => { const pk = document.getElementById('bundle-picker'), pc = document.getElementById('product-content'); if (pk && pc) { pk.classList.add('lx-pick--wide'); pc.appendChild(pk); const act = document.getElementById('pick-add-btn') && document.getElementById('pick-add-btn').parentElement; if (act) { act.classList.add('lx-pick-actions'); pc.appendChild(act); } } })();
             
             lucide.createIcons();
             initSwipeDetection();

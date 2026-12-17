@@ -550,3 +550,10 @@ select option { background: #fff; color: var(--ink); }
 /* "חדש" tag */
 .lx-new-tag { position: absolute; z-index: 3; top: 44px; left: 12px; font-size: 12px; font-weight: 800; color: #fff; background: #C8621F; padding: 3px 12px; border-radius: 99px; box-shadow: 0 4px 12px rgba(200,98,31,.3); letter-spacing: .03em; }
 .lx-new-tag--inline { position: static; display: inline-block; top: auto; left: auto; }
+
+/* pick-N bundle picker: full-width row across the page */
+.lx-pick--wide { grid-column: 1 / -1; padding: 20px; }
+.lx-pick--wide .lx-pick__grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+@media (min-width: 1024px) { .lx-pick--wide .lx-pick__grid { grid-template-columns: repeat(8, 1fr); } }
+@media (max-width: 640px) { .lx-pick--wide .lx-pick__grid { grid-template-columns: repeat(3, 1fr); } .lx-pick--wide { padding: 14px; } }
+.lx-pick-actions { grid-column: 1 / -1; width: 100%; max-width: 720px; margin: 0 auto; padding-top: 0 !important; }
