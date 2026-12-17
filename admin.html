@@ -708,6 +708,15 @@ const BF_MAX = 300;
 let bfItems = [];   // [{ id, price }]
 let bfLoaded = false;
 
+// an old queued config (saved before "choose N" existed) has no `pick` key: take it from the live site
+function bfKeepPick(cfg, liveCfg) {
+    if (!cfg || !liveCfg) return cfg;
+    (cfg.bundles || []).forEach(b => {
+        if (b.pick === undefined) { const l = (liveCfg.bundles || []).find(x => x.id === b.id); b.pick = l && l.pick ? l.pick : 0; }
+    });
+    return cfg;
+}
+
 function bfParse(html) {
     const m = html.match(/const blackFriday = (.*);$/m);
     if (!m) return null;
@@ -726,7 +735,7 @@ async function loadBlackFriday() {
         const html = await getFile();
         allPerfumes = parsePerfumes(html);
         // prefer an unpublished queued version so the owner keeps editing it
-        const cfg = queue.blackFriday || bfParse(html);
+        const cfg = queue.blackFriday ? bfKeepPick(queue.blackFriday, bfParse(html)) : bfParse(html);
         if (!cfg) {
             box.innerHTML = '<div class="text-center text-red-400 py-8">הגדרות בלאק פריידי לא נמצאו ב-index.html — יש להעלות קודם את הגרסה החדשה של האתר</div>';
             document.getElementById('bf-all').innerHTML = '';
@@ -1194,6 +1203,7 @@ function applyQueueToHtml(html, ids) {
 
     // 8) Black Friday (both index.html and product.html)
     if (queue.blackFriday && BF_RE.test(c)) {
+        bfKeepPick(queue.blackFriday, bfParse(c));
         const line = 'const blackFriday = ' + JSON.stringify(queue.blackFriday).replace(/</g, '\\u003c') + ';';
         c = c.replace(BF_RE, () => line);
     }
