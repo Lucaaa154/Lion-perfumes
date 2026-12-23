@@ -59,7 +59,7 @@
         <button class="tab" onclick="switchTab('brands')" id="tab-brands">ניהול מותגים</button>
         <button class="tab" onclick="switchTab('bestsellers')" id="tab-bestsellers">👑 נמכרים ביותר</button>
         <button class="tab" onclick="switchTab('sections')" id="tab-sections">🗂️ מדורים</button>
-        <button class="tab" onclick="switchTab('blackfriday')" id="tab-blackfriday">🖤 בלאק פריידי</button>
+        <button class="tab" onclick="switchTab('blackfriday')" id="tab-blackfriday">🔥 מבצעים</button>
     </div>
 
     <div class="px-4 pb-10 max-w-lg mx-auto">
@@ -164,16 +164,16 @@
             <div id="sec-all"></div>
         </div>
 
-        <!-- BLACK FRIDAY TAB -->
+        <!-- מבצעים TAB -->
         <div id="panel-blackfriday" style="display:none;">
             <div class="dark-card p-5 mb-4">
-                <h2 class="text-lg font-bold gold mb-1">🖤 מבצע בלאק פריידי</h2>
-                <p class="text-gray-500 text-sm mb-4">מדור בראש האתר, מיד אחרי הבאנר הראשי, שמציג את <b>החבילות</b> בלבד. בשמים שמקבלים הנחה כאן לא מופיעים במדור — הם מקבלים תגית "BLACK FRIDAY -X%" על הכרטיס שלהם בכל האתר (כולל "כל הבשמים"), בעמוד המוצר ובעגלה. כשהמבצע כבוי או שתאריך הסיום עבר — הכל חוזר אוטומטית למחירים הרגילים.</p>
+                <h2 class="text-lg font-bold gold mb-1">🔥 מבצעים</h2>
+                <p class="text-gray-500 text-sm mb-4">מדור בראש האתר, מיד אחרי הבאנר הראשי, שמציג את <b>החבילות</b> בלבד. בשמים שמקבלים הנחה כאן לא מופיעים במדור — הם מקבלים תגית "מבצע -X%" על הכרטיס שלהם בכל האתר (כולל "כל הבשמים"), בעמוד המוצר ובעגלה. כשהמבצע כבוי או שתאריך הסיום עבר — הכל חוזר אוטומטית למחירים הרגילים.</p>
                 <div id="bf-enabled-box" class="flex items-center gap-3 mb-3 p-3 rounded-lg" style="background:#111;border:2px solid #2a2a2a;">
                     <input type="checkbox" id="bf-enabled" onchange="bfEnabledUI()" style="width:22px;height:22px;accent-color:#D4AF37;flex-shrink:0;">
                     <label for="bf-enabled" id="bf-enabled-label" style="color:white;margin:0;cursor:pointer;font-weight:700;">המבצע פעיל באתר</label>
                 </div>
-                <div class="mb-3"><label>כותרת</label><input type="text" id="bf-title-in" placeholder="BLACK FRIDAY"></div>
+                <div class="mb-3"><label>כותרת</label><input type="text" id="bf-title-in" placeholder="מבצעים"></div>
                 <div class="mb-3"><label>תת-כותרת</label><input type="text" id="bf-subtitle-in" placeholder="הנחות ענק לזמן מוגבל"></div>
                 <div class="mb-3">
                     <label>תאריך ושעת סיום <span style="color:#666;font-weight:400;">(ריק = בלי ספירה לאחור, עד שמכבים ידנית)</span></label>
@@ -190,7 +190,7 @@
                 <div id="bf-current"><div class="text-center text-gray-500 py-8">טוען...</div></div>
 
                 <div class="mt-5 p-4 rounded-xl" style="background:#111;border:1px solid #D4AF37;">
-                    <h3 class="gold font-bold mb-1" style="font-size:15px;">🎁 חבילות בלעדיות לבלאק פריידי <span id="bundle-count" style="color:#888;font-weight:400;"></span></h3>
+                    <h3 class="gold font-bold mb-1" style="font-size:15px;">🎁 חבילות בלעדיות למבצעים <span id="bundle-count" style="color:#888;font-weight:400;"></span></h3>
                     <p class="text-gray-500 text-xs mb-3">מוצר שקיים רק בזמן המבצע (למשל 3 בשמים במחיר אחד). מופיע ראשון במדור, נכנס לעגלה כמו כל מוצר, ונעלם אוטומטית כשהמבצע נגמר. הוא לא מופיע בקטלוג הרגיל.</p>
                     <div id="bundle-list" class="mb-3"></div>
                     <div id="bundle-form" style="border-top:1px solid #2a2a2a;padding-top:12px;">
@@ -702,7 +702,7 @@ function salePctSync(form, from) {
     }
 }
 
-// ===== Black Friday =====
+// ===== Deals =====
 const BF_RE = /const blackFriday = .*;$/m;
 const BF_MAX = 300;
 let bfItems = [];   // [{ id, price }]
@@ -737,7 +737,7 @@ async function loadBlackFriday() {
         // prefer an unpublished queued version so the owner keeps editing it
         const cfg = queue.blackFriday ? bfKeepPick(queue.blackFriday, bfParse(html)) : bfParse(html);
         if (!cfg) {
-            box.innerHTML = '<div class="text-center text-red-400 py-8">הגדרות בלאק פריידי לא נמצאו ב-index.html — יש להעלות קודם את הגרסה החדשה של האתר</div>';
+            box.innerHTML = '<div class="text-center text-red-400 py-8">הגדרות המבצעים לא נמצאו ב-index.html — יש להעלות קודם את הגרסה החדשה של האתר</div>';
             document.getElementById('bf-all').innerHTML = '';
             return;
         }
@@ -855,7 +855,7 @@ function bfApplyPercent() {
     renderBlackFridayAdmin();
 }
 
-// ----- Black Friday bundles (products that exist only during the sale) -----
+// ----- Deals bundles (products that exist only during the sale) -----
 let bfBundleList = [];       // saved bundles: { id, name, price, oldPrice, size, images, description, includes }
 let bundleEditId = null;
 let bundleIncludes = [];
@@ -1023,7 +1023,7 @@ function bfSave() {
     if (enabled && endDate && new Date(endDate).getTime() <= Date.now()) { showStatus('bf-status', '⚠️ תאריך הסיום כבר עבר.', 'error'); return; }
     queue.blackFriday = {
         enabled,
-        title: document.getElementById('bf-title-in').value.trim() || 'BLACK FRIDAY',
+        title: document.getElementById('bf-title-in').value.trim() || 'מבצעים',
         subtitle: document.getElementById('bf-subtitle-in').value.trim(),
         endDate,
         allPercent,
@@ -1071,7 +1071,7 @@ function updateQueueUI() {
     if (queue.brandDeletes.length) parts.push(queue.brandDeletes.length + ' מחיקת מותג');
     if (queue.bestSellers) parts.push('נמכרים ביותר');
     if (queue.sections) parts.push('מדורים');
-    if (queue.blackFriday) parts.push('בלאק פריידי');
+    if (queue.blackFriday) parts.push('מבצעים');
     document.getElementById('queue-summary').textContent = '🕐 ממתינים לפרסום: ' + parts.join(' + ');
 }
 
@@ -1107,7 +1107,7 @@ function renderQueueList() {
     });
     if (queue.bestSellers) h += queueRow('👑', 'הנמכרים ביותר עודכנו', queue.bestSellers.length + ' מוצרים', 'bestSellers', 0, '#D4AF37');
     if (queue.sections) h += queueRow('🗂️', 'מדורים עודכנו', 'חדש/חזרו למלאי/מומלצים/תגית חדש', 'sections', 0, '#D4AF37');
-    if (queue.blackFriday) h += queueRow('🖤', 'בלאק פריידי עודכן', (queue.blackFriday.enabled ? 'פעיל' : 'כבוי') + (queue.blackFriday.allPercent ? ' · ' + queue.blackFriday.allPercent + '% על הכל' : '') + ' · ' + queue.blackFriday.items.length + ' מוצרים' + ((queue.blackFriday.bundles || []).length ? ' · ' + queue.blackFriday.bundles.length + ' חבילות' : ''), 'blackFriday', 0, '#D4AF37');
+    if (queue.blackFriday) h += queueRow('🔥', 'מבצעים עודכנו', (queue.blackFriday.enabled ? 'פעיל' : 'כבוי') + (queue.blackFriday.allPercent ? ' · ' + queue.blackFriday.allPercent + '% על הכל' : '') + ' · ' + queue.blackFriday.items.length + ' מוצרים' + ((queue.blackFriday.bundles || []).length ? ' · ' + queue.blackFriday.bundles.length + ' חבילות' : ''), 'blackFriday', 0, '#D4AF37');
     el.innerHTML = h || '<div class="text-center text-gray-500 py-6">הרשימה ריקה</div>';
 }
 
@@ -1201,7 +1201,7 @@ function applyQueueToHtml(html, ids) {
         });
     }
 
-    // 8) Black Friday (both index.html and product.html)
+    // 8) Deals (both index.html and product.html)
     if (queue.blackFriday && BF_RE.test(c)) {
         bfKeepPick(queue.blackFriday, bfParse(c));
         const line = 'const blackFriday = ' + JSON.stringify(queue.blackFriday).replace(/</g, '\\u003c') + ';';
@@ -1267,7 +1267,7 @@ async function publishAll() {
         if (queue.brandDeletes.length) bits.push(queue.brandDeletes.length + ' brand-del');
         if (queue.bestSellers) bits.push('bestsellers');
         if (queue.sections) bits.push('sections');
-        if (queue.blackFriday) bits.push('black-friday');
+        if (queue.blackFriday) bits.push('deals');
         const msg = 'Batch update: ' + bits.join(', ');
         try {
             await commitBothFiles(newIndex, newProd, msg);

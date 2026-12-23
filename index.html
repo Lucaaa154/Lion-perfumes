@@ -58,7 +58,7 @@
                 <button onclick="openMenu()" aria-label="תפריט" class="lx-icon-btn"><span class="lx-burger"><i></i><i></i></span></button>
                 <button onclick="lxShowAll()" class="lx-link lx-hide-sm">כל הבשמים</button>
                 <button onclick="menuGo('perfume-quiz')" class="lx-link lx-hide-sm">מצא את הבושם שלך</button>
-                <button onclick="menuGo('black-friday')" class="lx-link lx-link--bf" data-bf-link style="display:none;">🔥 Black Friday</button>
+                <button onclick="menuGo('black-friday')" class="lx-link lx-link--bf" data-bf-link style="display:none;">🔥 מבצעים</button>
             </div>
             <a href="/" class="lx-logo" aria-label="Lion Perfumes">
                 <span class="lx-logo__main lx-metal">LION</span>
@@ -107,13 +107,13 @@
         </svg>
     </section>
 
-    <!-- Black Friday (managed from admin panel) -->
+    <!-- Deals (managed from admin panel) -->
     <section id="black-friday" class="lx-bf" style="display:none;">
         <div class="lx-bf__inner">
             <div class="lx-bf__head">
                 <div class="lx-bf__titles">
                     <p class="lx-bf__kicker">LIMITED TIME · מבצע לזמן מוגבל</p>
-                    <h2 class="lx-bf__title" id="bf-title">BLACK FRIDAY</h2>
+                    <h2 class="lx-bf__title" id="bf-title">מבצעים</h2>
                     <p class="lx-bf__sub" id="bf-subtitle"></p>
                     <div class="lx-bf__all" id="bf-allpct" style="display:none;"></div>
                 </div>
@@ -363,7 +363,7 @@
                     <span>הצג את כל הבשמים</span>
                 </button>
                 <div class="h-px bg-gold-400/15 my-2"></div>
-                <button onclick="menuGo('black-friday')" class="menu-item" data-bf-link style="display:none;"><span>🔥 Black Friday</span></button>
+                <button onclick="menuGo('black-friday')" class="menu-item" data-bf-link style="display:none;"><span>🔥 מבצעים</span></button>
                 <button onclick="menuGo('sec-new-arrivals')" class="menu-item">
                     <i data-lucide="sparkles" class="w-5 h-5 text-gold-400"></i>
                     <span>חדש באתר</span>
@@ -508,7 +508,7 @@
                         (p.size ? '<span class="lx-chip">' + p.size + '</span>' : '') +
                     '</div>' +
                     (o.rank ? '<span class="lx-rank">N°' + o.rank + '</span>' : '') +
-                    (p.bf ? '<span class="lx-bf-tag"><span class="lx-bf-tag__bf">BLACK FRIDAY</span><span class="lx-bf-tag__pct">-' + Math.round((1 - p.salePrice / p.price) * 100) + '%</span></span>' : '') +
+                    (p.bf ? '<span class="lx-bf-tag"><span class="lx-bf-tag__bf">מבצע</span><span class="lx-bf-tag__pct">-' + Math.round((1 - p.salePrice / p.price) * 100) + '%</span></span>' : '') +
                     (p.bundle ? '<span class="lx-bf-bundle">🎁 חבילה</span>' : '') +
                     (newTagIds.includes(p.id) && !p.soldOut ? '<span class="lx-new-tag">חדש</span>' : '') +
                     (p.soldOut ? '<span class="lx-soldout">אזל מהמלאי</span>'
@@ -3397,8 +3397,8 @@
 
         // ===== "חדש" tag (managed from admin panel — מדורים → 🆕 תגית חדש) =====
         const newTagIds = [208, 209];
-        // ===== Black Friday (ניתן לנהל מפאנל הניהול — לשונית 🖤 בלאק פריידי) =====
-        const blackFriday = {"enabled":true,"title":"BLACK FRIDAY","subtitle":"הנחות ענק לזמן מוגבל","endDate":"","allPercent":0,"items":[],"bundles":[{"id":90001,"name":"3 בשמים ב299₪","price":299,"oldPrice":450,"size":"בחירה 3 מתוך 15","autoSize":true,"images":["images/products/rayhaan-bundle-3-for-299.webp","images/products/rayhaan-italia-mx1p8v9cy1h.jpg","images/products/rayhaan-cedrus-blanc-mx1z0uqcmtp.jpg","images/products/rayhaan-nocturno-elixir-rayhaan-1.webp","images/products/rayhaan-pacific-aura-1.webp","images/products/rayhaan-rayhaan-obsidian-1.webp","images/products/rayhaan-rayhaan-jungle-vibe-1.webp","images/products/rayhaan-vantage-mx1okw0nci5.jpg","images/products/rayhaan-nava-sol-mx1opvyy07v.jpg","images/products/rayhaan-amazonica-mx1ow1e6cim.jpg","images/products/rayhaan-rayhaan-1.webp","images/products/rayhaan-rayhaan-elixir-1.webp","images/products/rayhaan-rayhaan-azul-1.webp","images/products/rayhaan-rayhaan-aquatica-1.webp","images/products/rayhaan-tonquin-giza-rayhaan-1.webp","images/products/rayhaan-pharaoh-rayhaan-1.webp"],"description":"3 בשמי RAYHAAN ב־299 ₪ בלבד!\n\nשלושה בשמים. אינסוף אפשרויות. מחיר אחד שאי אפשר להתעלם ממנו.\n\nגלו את קולקציית הבשמים היוקרתית של RAYHAAN ותיהנו משילוב של ניחוחות ממכרים, אלגנטיות ונוכחות בלתי נשכחת.\n\nבחרו 3 בשמים מתוך מגוון הבשמים המשתתפים במבצע והרכיבו את הקולקציה האישית שלכם במחיר יוצא דופן.\n\nכי על איכות ויוקרה לא צריך לשלם יותר.\n\nרק ב־LION PERFUMES.","autoDesc":false,"includes":[206,207,146,130,132,149,203,204,205,131,155,133,144,145,147],"pick":3},{"id":90002,"name":"3 בשמי חורף רק ב529₪","price":529,"oldPrice":687,"size":"3 בשמים","autoSize":true,"images":["images/products/bundle-3-599-mxi2wo3dlfq.jpg"],"description":"🔥 מארז החורף לאמיצים בלבד!\n\nשלושה מהבשמים החזקים, העמידים והעוצמתיים ביותר שלנו במארז אחד מטורף!\n\nשילוב מנצח של ניחוחות עמוקים, חמימים, עשירים וממכרים, עם נוכחות שאי אפשר להתעלם ממנה. בדיוק מה שאתם צריכים לחורף הקרוב.\n\n▪️ White Regent – 150ml\n▪️ Vintage Tobacco – מארז 110ml\n▪️ Tobacco Jam 50 Assaf – 100ml\n\n360 מ״ל של עוצמה, יוקרה ונוכחות.\n\nבמקום 687₪\nעכשיו ב־599₪ בלבד! 🔥\n\nלאנשים שלא מסתפקים בריח טוב, אלא רוצים להשאיר חותם בכל מקום.\n\n🦁 LION PERFUMES","autoDesc":false,"includes":[172,156,40],"pick":0},{"id":90003,"name":"2-349₪","price":349,"oldPrice":458,"size":"בחירה 2 מתוך 16","autoSize":true,"images":["images/products/bundle-2-349-mx3kysmzn5p.jpg"],"description":"🔥 מבצע מטורף על בשמי ASSAF!\n\nלמה להסתפק בבושם אחד כשאפשר ליהנות משניים?\n\nבחרו את שני הבשמים האהובים עליכם ממבחר הבשמים המשתתפים במבצע של ASSAF ותיהנו מניחוחות יוקרתיים, עמידות מרשימה ונוכחות בלתי נשכחת.\n\n2 בשמים ב־349₪ בלבד!\n\nאתם בוחרים את השילוב – אנחנו דואגים למחיר.\n\nאותה יוקרה. אותה עוצמה. מחיר מנצח.\n\n🦁 LION PERFUMES","autoDesc":false,"includes":[211,139,137,171,168,169,170,172,153,134,136,140,138,141,142,143],"pick":2}]};
+        // ===== Deals (ניתן לנהל מפאנל הניהול — לשונית 🔥 מבצעים) =====
+        const blackFriday = {"enabled":true,"title":"מבצעים","subtitle":"הנחות ענק לזמן מוגבל","endDate":"","allPercent":0,"items":[],"bundles":[{"id":90001,"name":"3 בשמים ב299₪","price":299,"oldPrice":450,"size":"בחירה 3 מתוך 15","autoSize":true,"images":["images/products/rayhaan-bundle-3-for-299.webp","images/products/rayhaan-italia-mx1p8v9cy1h.jpg","images/products/rayhaan-cedrus-blanc-mx1z0uqcmtp.jpg","images/products/rayhaan-nocturno-elixir-rayhaan-1.webp","images/products/rayhaan-pacific-aura-1.webp","images/products/rayhaan-rayhaan-obsidian-1.webp","images/products/rayhaan-rayhaan-jungle-vibe-1.webp","images/products/rayhaan-vantage-mx1okw0nci5.jpg","images/products/rayhaan-nava-sol-mx1opvyy07v.jpg","images/products/rayhaan-amazonica-mx1ow1e6cim.jpg","images/products/rayhaan-rayhaan-1.webp","images/products/rayhaan-rayhaan-elixir-1.webp","images/products/rayhaan-rayhaan-azul-1.webp","images/products/rayhaan-rayhaan-aquatica-1.webp","images/products/rayhaan-tonquin-giza-rayhaan-1.webp","images/products/rayhaan-pharaoh-rayhaan-1.webp"],"description":"3 בשמי RAYHAAN ב־299 ₪ בלבד!\n\nשלושה בשמים. אינסוף אפשרויות. מחיר אחד שאי אפשר להתעלם ממנו.\n\nגלו את קולקציית הבשמים היוקרתית של RAYHAAN ותיהנו משילוב של ניחוחות ממכרים, אלגנטיות ונוכחות בלתי נשכחת.\n\nבחרו 3 בשמים מתוך מגוון הבשמים המשתתפים במבצע והרכיבו את הקולקציה האישית שלכם במחיר יוצא דופן.\n\nכי על איכות ויוקרה לא צריך לשלם יותר.\n\nרק ב־LION PERFUMES.","autoDesc":false,"includes":[206,207,146,130,132,149,203,204,205,131,155,133,144,145,147],"pick":3},{"id":90002,"name":"3 בשמי חורף רק ב529₪","price":529,"oldPrice":687,"size":"3 בשמים","autoSize":true,"images":["images/products/bundle-3-599-mxi2wo3dlfq.jpg"],"description":"🔥 מארז החורף לאמיצים בלבד!\n\nשלושה מהבשמים החזקים, העמידים והעוצמתיים ביותר שלנו במארז אחד מטורף!\n\nשילוב מנצח של ניחוחות עמוקים, חמימים, עשירים וממכרים, עם נוכחות שאי אפשר להתעלם ממנה. בדיוק מה שאתם צריכים לחורף הקרוב.\n\n▪️ White Regent – 150ml\n▪️ Vintage Tobacco – מארז 110ml\n▪️ Tobacco Jam 50 Assaf – 100ml\n\n360 מ״ל של עוצמה, יוקרה ונוכחות.\n\nבמקום 687₪\nעכשיו ב־599₪ בלבד! 🔥\n\nלאנשים שלא מסתפקים בריח טוב, אלא רוצים להשאיר חותם בכל מקום.\n\n🦁 LION PERFUMES","autoDesc":false,"includes":[172,156,40],"pick":0},{"id":90003,"name":"2-349₪","price":349,"oldPrice":458,"size":"בחירה 2 מתוך 16","autoSize":true,"images":["images/products/bundle-2-349-mx3kysmzn5p.jpg"],"description":"🔥 מבצע מטורף על בשמי ASSAF!\n\nלמה להסתפק בבושם אחד כשאפשר ליהנות משניים?\n\nבחרו את שני הבשמים האהובים עליכם ממבחר הבשמים המשתתפים במבצע של ASSAF ותיהנו מניחוחות יוקרתיים, עמידות מרשימה ונוכחות בלתי נשכחת.\n\n2 בשמים ב־349₪ בלבד!\n\nאתם בוחרים את השילוב – אנחנו דואגים למחיר.\n\nאותה יוקרה. אותה עוצמה. מחיר מנצח.\n\n🦁 LION PERFUMES","autoDesc":false,"includes":[211,139,137,171,168,169,170,172,153,134,136,140,138,141,142,143],"pick":2}]};
         const bfActive = (function () {
             if (!blackFriday.enabled) return false;
             if (!(blackFriday.items || []).length && !(blackFriday.bundles || []).length && !(blackFriday.allPercent > 0)) return false;
@@ -3420,10 +3420,10 @@
                 if (!p.salePrice || sp < p.salePrice) { p.salePrice = sp; p.bf = true; }
             });
         }
-        // Black Friday bundles — exist ONLY while the sale is on, never in the regular catalog
+        // Deals bundles — exist ONLY while the sale is on, never in the regular catalog
         const bfBundles = (bfActive && Array.isArray(blackFriday.bundles) ? blackFriday.bundles : []).map(function (b) {
             var disc = b.oldPrice > b.price;
-            return { id: b.id, name: b.name, brand: 'BLACK FRIDAY BUNDLE', price: disc ? b.oldPrice : b.price,
+            return { id: b.id, name: b.name, brand: 'חבילת מבצע', price: disc ? b.oldPrice : b.price,
                      salePrice: disc ? b.price : 0, bf: disc, bundle: true, season: '', gender: 'unisex',
                      pick: (b.pick > 0 && (b.includes || []).length > b.pick) ? b.pick : 0, pool: b.includes || [],
                      size: b.size || '', images: (b.images && b.images.length) ? b.images : ['images/site/hero.webp'],
@@ -4118,7 +4118,7 @@
                 }
             }
             
-            // keep cart prices in sync with the live catalog (sales / Black Friday)
+            // keep cart prices in sync with the live catalog (sales / Deals)
             cart = (Array.isArray(cart) ? cart : []).map(function (item) {
                 var p = lxFindProduct(item.bundleId || item.id);
                 if (!p) return item.bundle ? null : item;   // sale ended → drop the bundle
@@ -4173,12 +4173,12 @@
             track.innerHTML = items.map((p, i) => lxCard(p, { rail: true, rank: i + 1 })).join('');
         })();
 
-        // ===== Black Friday section =====
+        // ===== Deals section =====
         (function renderBlackFriday() {
             const wrap = document.getElementById('black-friday');
             const track = document.getElementById('black-friday-track');
             if (!wrap || !track || !bfActive) return;
-            // only the bundles live in this section; discounted perfumes carry a BLACK FRIDAY badge across the catalog
+            // only the bundles live in this section; discounted perfumes carry a מבצע badge across the catalog
             let items = bfBundles.slice();
             if (bfAllPct) {
                 const ab = document.getElementById('bf-allpct');
@@ -4188,7 +4188,7 @@
                 // nothing hand-picked? fill the rail with discounted perfumes
             }
             if (!items.length) return;
-            document.getElementById('bf-title').textContent = blackFriday.title || 'BLACK FRIDAY';
+            document.getElementById('bf-title').textContent = blackFriday.title || 'מבצעים';
             document.getElementById('bf-subtitle').textContent = blackFriday.subtitle || '';
             track.innerHTML = items.map(p => lxCard(p, { revealed: true })).join('');
             wrap.style.display = '';
